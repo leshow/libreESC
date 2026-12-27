@@ -1,4 +1,4 @@
-# openBLS_ESC compact 2S to 4S prototype
+# libreESC v0.4 compact 2S to 4S prototype
 
 **Bench prototype for review.** The circuit is routed and the fabrication files match the board. Low-battery gate drive, 4S braking spikes, dead time and thermal performance still need bench measurements. The branch name does not establish a 20 A rating.
 

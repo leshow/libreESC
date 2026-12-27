@@ -49050,8 +49050,8 @@
 		(layer "Edge.Cuts")
 		(uuid "0da67502-d827-45bb-a54b-66173e3a2032")
 	)
-	(gr_text "v0.2"
-		(at 117.55 110 90)
+	(gr_text "v0.4"
+		(at 117.55 108.17 0)
 		(layer "F.SilkS")
 		(uuid "00000000-0000-0000-0000-000058af8e4d")
 		(effects
@@ -49061,8 +49061,8 @@
 			)
 		)
 	)
-	(gr_text "openBLS_ESC"
-		(at 111 110.95 0)
+	(gr_text "libreESC"
+		(at 110.6 109.98 0)
 		(layer "F.SilkS")
 		(uuid "00000000-0000-0000-0000-00005895c97d")
 		(effects
