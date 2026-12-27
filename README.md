@@ -1,4 +1,4 @@
-# openBLS_ESC -- a 4in1 BLHeli_S/Bluejay ESC -- 2-3S, 12A+ edition
+# openESC -- a 4in1 BLHeli_S/Bluejay ESC -- 2-3S, 12A+ edition
 
 ![Top-side KiCad render of the 2-3S ESC with six motor phase pads along each of the top and bottom edges](doc/openBLS_ESC_render.png)
 
