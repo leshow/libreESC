@@ -1,4 +1,4 @@
-# Flashing OpenBLS_ESC EFM8BB10 via the factory UART bootloader
+# Flashing libreESC EFM8BB10 via the factory UART bootloader
 
 ## Setup
 

@@ -40960,7 +40960,7 @@
 			)
 		)
 	)
-	(gr_text "openBLS_ESC"
+	(gr_text "libreESC"
 		(at 111.45 110 0)
 		(layer "F.SilkS")
 		(uuid "00000000-0000-0000-0000-00005895c97d")
