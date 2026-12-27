@@ -1023,12 +1023,6 @@
 		(uuid "0184c5dd-c0b0-4f4e-b3c6-884ec9c659d7")
 	)
 	(junction
-		(at 49.53 62.23)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "04c4fd4e-eec2-4b90-b7b0-f552c59a0efb")
-	)
-	(junction
 		(at 48.26 68.58)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1051,12 +1045,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "38127baf-4744-4892-b780-41d9ec17317b")
-	)
-	(junction
-		(at 45.085 44.45)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "385d3ade-afef-4810-9920-adad9dd3d2c2")
 	)
 	(junction
 		(at 116.84 93.98)
@@ -1248,16 +1236,6 @@
 	)
 	(wire
 		(pts
-			(xy 49.53 62.23) (xy 49.53 56.515)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3fa29d09-c591-447a-9dbc-ae8f36d038a1")
-	)
-	(wire
-		(pts
 			(xy 116.84 62.23) (xy 116.84 151.13)
 		)
 		(stroke
@@ -1335,16 +1313,6 @@
 			(type default)
 		)
 		(uuid "7a2e2be3-6ef7-4fdd-8308-82777461116b")
-	)
-	(wire
-		(pts
-			(xy 45.085 56.515) (xy 45.085 44.45)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7ea4fa18-f5ba-4acb-bb32-26eaf4e7b1cc")
 	)
 	(wire
 		(pts
@@ -1611,16 +1579,6 @@
 	)
 	(wire
 		(pts
-			(xy 49.53 56.515) (xy 45.085 56.515)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ccdd609b-a3bf-4d85-8958-02d000ed4d7f")
-	)
-	(wire
-		(pts
 			(xy 189.865 151.765) (xy 189.865 44.45)
 		)
 		(stroke
@@ -1759,7 +1717,17 @@
 		)
 		(uuid "f8fd67cf-d5ca-4929-8ca6-dc2ebdf40ee5")
 	)
-	(text "2S / 3S schematic study - not for production" (exclude_from_sim no) (at 30.48 22.86 0) (effects (font (size 2 2)) (justify left bottom)) (uuid "234f3249-e667-4183-bd08-71981319bc13"))
+	(text "2S to 4S   /   BB21 four-channel ESC   /   schematic review only"
+		(exclude_from_sim no)
+		(at 30.48 22.86 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "234f3249-e667-4183-bd08-71981319bc13")
+	)
 	(symbol
 		(lib_id "custom:TP")
 		(at 40.64 62.23 180)
@@ -2231,7 +2199,7 @@
 				)
 			)
 		)
-		(property "Value" "22u 25V"
+		(property "Value" "10u 50V"
 			(at 71.12 53.2638 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2241,7 +2209,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
 			(at 67.31 58.1152 0)
 			(hide yes)
 			(show_name no)
@@ -2252,7 +2220,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C45783"
+		(property "LCSC Part" "C89632"
 			(at 71.12 53.2638 0)
 			(hide yes)
 			(show_name no)
@@ -2902,6 +2870,7 @@
 		)
 		(property "Value" "PWR_FLAG"
 			(at 30.48 53.34 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2980,6 +2949,7 @@
 		)
 		(property "Value" "PWR_FLAG"
 			(at 29.21 68.58 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3111,6 +3081,16 @@
 				(justify right)
 			)
 		)
+		(pin "VDRV" input
+			(at 167.64 71.12 0)
+			(uuid "7b3d042c-4725-4389-a6b7-f40b7b6f049e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 		(instances
 			(project "openBLS_ESC"
 				(path "/b5480a8a-eaf5-4e3b-b19a-0cc821568b0c"
@@ -3193,6 +3173,16 @@
 			(effects
 				(font
 					(size 1.524 1.524)
+				)
+				(justify right)
+			)
+		)
+		(pin "VDRV" input
+			(at 167.64 102.87 0)
+			(uuid "0661ed12-c988-43ba-920b-c657eb6cf3fc")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 				(justify right)
 			)
@@ -3283,6 +3273,16 @@
 				(justify right)
 			)
 		)
+		(pin "VDRV" input
+			(at 167.64 130.81 0)
+			(uuid "94dc6749-0860-4b63-bb6d-752f3c47987f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 		(instances
 			(project "openBLS_ESC"
 				(path "/b5480a8a-eaf5-4e3b-b19a-0cc821568b0c"
@@ -3369,10 +3369,348 @@
 				(justify right)
 			)
 		)
+		(pin "VDRV" input
+			(at 167.64 160.02 0)
+			(uuid "aa962383-ec92-42bc-b21c-1212f6e4811b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 		(instances
 			(project "openBLS_ESC"
 				(path "/b5480a8a-eaf5-4e3b-b19a-0cc821568b0c"
 					(page "5")
+				)
+			)
+		)
+	)
+	(text "MCU supply from VDRV"
+		(exclude_from_sim no)
+		(at 29.21 33.02 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "2391d146-246d-4c6c-aaad-13466e5830d8")
+	)
+	(text "VDRV feeds U1, four drivers and D1-D12."
+		(exclude_from_sim no)
+		(at 21.59 165.1 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3c84326e-85c1-46fd-9038-d164360dfd82")
+	)
+	(text "Shared buck-boost supply"
+		(exclude_from_sim no)
+		(at 27.94 119.38 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "ad678330-cf64-49a5-8954-c92517909070")
+	)
+	(text "PCB and exports are still for 3S."
+		(exclude_from_sim no)
+		(at 21.59 172.72 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "af06add8-3253-4af2-a286-2b04fb5ab24d")
+	)
+	(text "Fit 470u 35V low ESR at TP1 and TP2."
+		(exclude_from_sim no)
+		(at 21.59 157.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d8bee73c-9c7a-4c1f-a011-a3d8d5d59376")
+	)
+	(junction
+		(at 36.195 44.45)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5c9d548d-75b2-46ad-b860-b4a01549a30b")
+	)
+	(junction
+		(at 29.21 73.66)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "87eb2041-bc20-4f17-b403-c43c78cc74c0")
+	)
+	(junction
+		(at 30.48 58.42)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d78bf310-d449-4eb5-b964-56e45f919e59")
+	)
+	(wire
+		(pts
+			(xy 17.78 140.97) (xy 27.94 140.97)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "12286219-7af8-4320-ac6a-5aafd2445fa3")
+	)
+	(wire
+		(pts
+			(xy 58.42 129.54) (xy 68.58 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "269f3430-a275-4441-a90e-080e7cafc1b6")
+	)
+	(wire
+		(pts
+			(xy 17.78 73.66) (xy 17.78 140.97)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "284c774b-4e57-4a78-b6ff-84fd0bf955e0")
+	)
+	(wire
+		(pts
+			(xy 21.59 129.54) (xy 27.94 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "654d6e3f-5f18-4ee2-8535-46ba3723caf7")
+	)
+	(wire
+		(pts
+			(xy 167.64 130.81) (xy 182.88 130.81)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7f7b37a5-8f2e-4dd5-b4be-38d6ef7d6b36")
+	)
+	(wire
+		(pts
+			(xy 24.13 44.45) (xy 36.195 44.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8a30e335-1330-428b-9b0e-2033dfe6c19a")
+	)
+	(wire
+		(pts
+			(xy 30.48 58.42) (xy 21.59 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "90e6162d-7304-4be8-8e5c-0f9100d477bd")
+	)
+	(wire
+		(pts
+			(xy 167.64 102.87) (xy 182.88 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "af053e15-8ae5-49fa-82fa-c4d9e1c68919")
+	)
+	(wire
+		(pts
+			(xy 167.64 71.12) (xy 182.88 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b5a39837-015a-4746-837f-7b95c7cab668")
+	)
+	(wire
+		(pts
+			(xy 29.21 73.66) (xy 17.78 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cb260341-1037-40b3-b224-f4e16aad3cd8")
+	)
+	(wire
+		(pts
+			(xy 167.64 160.02) (xy 182.88 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "efc5a834-1378-4aea-9af2-a0360ac8a905")
+	)
+	(wire
+		(pts
+			(xy 21.59 58.42) (xy 21.59 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f3039780-d4e2-4864-9e02-cbd886368dc3")
+	)
+	(label "VDRV"
+		(at 182.88 130.81 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "11734ca2-6143-4800-b019-b087a5838f75")
+	)
+	(label "VDRV"
+		(at 182.88 71.12 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "16749f70-8637-4ad9-a32e-8ed553390b69")
+	)
+	(label "VDRV"
+		(at 182.88 102.87 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "1b77fee4-2d88-4c2b-aa4f-35bee809b9ab")
+	)
+	(label "VDRV"
+		(at 24.13 44.45 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3f9586b7-d050-48a1-b074-849e5f4a0f50")
+	)
+	(label "VDRV"
+		(at 182.88 160.02 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6ba2ad06-dd15-4456-a504-53ce4ae370b3")
+	)
+	(label "VDRV"
+		(at 68.58 129.54 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b136606e-dd25-4e77-a6af-888827bcb874")
+	)
+	(sheet
+		(at 27.94 124.46)
+		(size 30.48 21.59)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "7a4da769-c07d-48b4-9959-5b70790d2551")
+		(property "Sheetname" "Driver supply"
+			(at 27.94 122.555 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Sheetfile" "driver_supply.kicad_sch"
+			(at 27.94 148.59 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "VCC" input
+			(at 27.94 129.54 180)
+			(uuid "c3b10fa3-517f-47bf-8108-211bc24b8d9c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GND" input
+			(at 27.94 140.97 180)
+			(uuid "f906513f-130c-46fb-ac0d-02f63302651d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "VDRV" output
+			(at 58.42 129.54 0)
+			(uuid "659fb18e-b92e-4ebf-8bc8-aef9c4cc23f8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "openBLS_ESC"
+				(path "/b5480a8a-eaf5-4e3b-b19a-0cc821568b0c"
+					(page "6")
 				)
 			)
 		)

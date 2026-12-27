@@ -1,20 +1,23 @@
-# openBLS_ESC four-channel BB21 prototype
+# openBLS_ESC 2S to 4S schematic prototype
 
-**Engineering sample only.** The `20A_3s` branch explores 2S and 3S operation.
-Start qualification at low current and work towards 12 A per channel.
-The branch name describes a longer-term goal. No continuous or burst rating has been established.
+**Do not order from this branch.** The 4S power circuit is schematic-only.
+The PCB still uses the 3S electrical design. The production files predate
+the motor pad changes. Keep 4S packs disconnected until the new PCB has
+been routed and qualified. No 20 A or burst rating has been verified.
 
-For a bench prototype, use the [Gerbers, BOM and positions](production/) from
-the same commit. Older placement drawings predate the BB21 layout.
-Fit a high-ripple, low-ESR **470 uF, 35 V electrolytic** directly across
-TP1 (+) and TP2 (-) with short battery leads. Order it separately.
+[Six-sheet schematic](doc/esc-4s.pdf) | [Design calculations and bench checks](doc/4s-design.md)
+
+Each channel uses an EFM8BB21F16G-C-QFN20R, an FD6288Q driver and three
+SiZ340DT dual N-channel half bridges.
+A shared 7.36 V buck-boost rail supplies the drivers, bootstrap diodes
+and 3.3 V regulator. The motor bridges use raw battery power.
+
+The compact board outline is 29.5 x 33 mm with 25.5 mm mounting centers.
+Each motor tab extends 0.5816 mm farther out. The twelve motor connections
+have 1.20 mm castellations and 1.90 x 1.65 mm solder pads on both sides.
+Pad pitch stays at 3 mm, leaving 1.10 mm between adjacent pads.
 
 Forked from [fishpepper's tinyPEPPER2](http://fishpepper.de/projects/tinyPEPPER2) and updated to build with a current version of KiCad.
-
-Each channel uses an EFM8BB21F16G-C-QFN20R, an FD6288Q gate driver and three
-SiZ340DT dual N-channel half bridges. The board is 29.5 x 31.84 mm including
-the motor pads, with 25.5 mm mounting centers. RC inputs are on the left and
-battery pads on the right. The motor pads are grouped along the top and bottom.
 
 This work is published under the CERN open hardware license v1.2.
 Feel free to use the design - but make sure to give proper credit
@@ -29,7 +32,16 @@ Open `openBLS_ESC.kicad_pro` in KiCad 10. The local footprints are in `kicad_mis
 See the [BB21 flash and recovery notes](efmflash/README.md).
 The files in `gerbers-1s-2s-20x20/` belong to the original smaller four-layer board.
 
-### Current layout
+## Previous 3S design
+
+The following renders, power calculations and ordering instructions belong
+to [20A_3s](https://github.com/leshow/openBLS_ESC/tree/20A_3s).
+They describe the earlier layout and must not be used to build the 4S prototype.
+
+<details>
+<summary>Historical 3S layout, testing and fabrication notes</summary>
+
+### 3S layout
 
 **FET orientation.** The white PCB dot marks pin 1 (G1) on FET1-FET12.
 Viewed from the fitted side with the labels upright, pin 1 is at the
@@ -82,7 +94,7 @@ under braking on full 3S before increasing the load.
 
 | Setting | Selection |
 | --- | --- |
-| Board | FR-4, 6 layers, 1.6 mm thick, 29.5 x 31.84 mm per board |
+| Board | FR-4, 6 layers, 1.6 mm thick, 29.5 x 33 mm per board |
 | Copper | 1 oz outer and 1 oz inner |
 | Mask, silkscreen and finish | Green, white and ENIG recommended |
 | Minimum via hole / diameter | 0.30 / 0.50 mm |
@@ -110,3 +122,5 @@ U2, U4, U6, U8 each use four 0.75 mm square center paste openings on 0.95 mm pit
 - Confirm availability of the exact U1 part and check that its two exposed-pad vias are filled and copper-capped.
 - Check the [BB21 pads and stencil](doc/option-b.md#bb21-footprint) on both sides. Confirm mask bridges between pins and four paste windows per center pad.
 - Verify that the BOM and placement exports each cover 168 fitted references and that the BOM contains 15 unique part IDs.
+
+</details>
