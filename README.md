@@ -1,4 +1,4 @@
-# openBLS_ESC four-channel BB21 prototype
+# libreESC v0.3 four-channel BB21 prototype
 
 **Engineering sample only.** The `20A_3s` branch explores 2S and 3S operation.
 Start qualification at low current and work towards 12 A per channel.
