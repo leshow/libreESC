@@ -1,6 +1,4 @@
-# openBLS_ESC -- a small 4in1 BLHeli_S ESC -- 2-3S, 12A edition
-
-Forked from [fishpepper's tinyPEPPER2](http://fishpepper.de/projects/tinyPEPPER2) and updated to build with a current version of KiCad.
+# openBLS_ESC -- a 4in1 BLHeli_S/Bluejay ESC -- 2-3S, 12A+ edition
 
 ![Top-side KiCad render of the 2-3S ESC with six motor phase pads along each of the top and bottom edges](doc/openBLS_ESC_render.png)
 
@@ -16,7 +14,7 @@ Key features:
 - 25.5x25.5mm hole-to-hole spacing
 - BLHeli_S / Bluejay with DSHOT300
 - 2S or 3S operation (the gate driver needs at least 5V, so 1S does not work)
-- designed for 12A per motor (not yet tested)
+- designed for 12A per motor spikes to 20A (not yet tested)
 - motor pads grouped per ESC on the top and bottom edges, RC inputs on the left edge, battery pads on the right edge
 
 This work is published under the CERN open hardware license v1.2.
