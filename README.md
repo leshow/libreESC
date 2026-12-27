@@ -31,7 +31,7 @@ THIS COMES WITH NO WARRANTY! BUILD, FLY, AND USE AT YOUR OWN RISK!
 For the current six-layer 2-3S board, use the [fabrication ZIP](production/openBLS_ESC.zip).
 For assembly, use the [BOM](production/bom.csv) and [placement file](production/positions.csv) from the same export.
 
-The [archived fabrication files](gerbers-1s-2s-20x20/) are for the earlier four-layer, 20x20 mm board that supports 1S or 2S.
+The [archived fabrication files](gerbers-1s-2s-20x20/) are for an earlier four-layer 1S/2S board with a 25x25 mm main outline and approximately 20 mm mounting-hole spacing.
 
 Make sure to init the git submodule for the libraries in the
 kicad_misc directory by calling git submodule init && git submodule update.
