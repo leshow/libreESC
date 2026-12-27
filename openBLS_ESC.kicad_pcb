@@ -49051,12 +49051,12 @@
 		(uuid "0da67502-d827-45bb-a54b-66173e3a2032")
 	)
 	(gr_text "libreESC   v0.4"
-		(at 110.68 110.42 0)
+		(at 110.68 110.48 0)
 		(layer "F.SilkS")
 		(uuid "00000000-0000-0000-0000-00005895c97d")
 		(effects
 			(font
-				(size 0.8 0.52)
+				(size 0.9 0.52)
 				(thickness 0.13)
 			)
 		)
