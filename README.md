@@ -1,126 +1,60 @@
-# openBLS_ESC 2S to 4S schematic prototype
+# openBLS_ESC compact 2S to 4S prototype
 
-**Do not order from this branch.** The 4S power circuit is schematic-only.
-The PCB still uses the 3S electrical design. The production files predate
-the motor pad changes. Keep 4S packs disconnected until the new PCB has
-been routed and qualified. No 20 A or burst rating has been verified.
-
-[Six-sheet schematic](doc/esc-4s.pdf) | [Design calculations and bench checks](doc/4s-design.md)
-
-Each channel uses an EFM8BB21F16G-C-QFN20R, an FD6288Q driver and three
-SiZ340DT dual N-channel half bridges.
-A shared 7.36 V buck-boost rail supplies the drivers, bootstrap diodes
-and 3.3 V regulator. The motor bridges use raw battery power.
-
-The compact board outline is 29.5 x 33 mm with 25.5 mm mounting centers.
-Each motor tab extends 0.5816 mm farther out. The twelve motor connections
-have 1.20 mm castellations and 1.90 x 1.65 mm solder pads on both sides.
-Pad pitch stays at 3 mm, leaving 1.10 mm between adjacent pads.
-
-Forked from [fishpepper's tinyPEPPER2](http://fishpepper.de/projects/tinyPEPPER2) and updated to build with a current version of KiCad.
-
-This work is published under the CERN open hardware license v1.2.
-Feel free to use the design - but make sure to give proper credit
-and release all modifications under the same license!
-See LICENSE for details!
-
-THIS COMES WITH NO WARRANTY! BUILD, FLY, AND USE AT YOUR OWN RISK!
-
-## Review the design
-
-Open `openBLS_ESC.kicad_pro` in KiCad 10. The local footprints are in `kicad_misc`.
-See the [BB21 flash and recovery notes](efmflash/README.md).
-The files in `gerbers-1s-2s-20x20/` belong to the original smaller four-layer board.
-
-## Previous 3S design
-
-The following renders, power calculations and ordering instructions belong
-to [20A_3s](https://github.com/leshow/openBLS_ESC/tree/20A_3s).
-They describe the earlier layout and must not be used to build the 4S prototype.
-
-<details>
-<summary>Historical 3S layout, testing and fabrication notes</summary>
-
-### 3S layout
-
-**FET orientation.** The white PCB dot marks pin 1 (G1) on FET1-FET12.
-Viewed from the fitted side with the labels upright, pin 1 is at the
-lower left on the top row and upper right on the bottom row.
-
-The generic DFN model is rotated -90 degrees about Z to align its dot
-with pin 1. This rotation applies only to the 3D model. The actual
-PowerPAIR package has two exposed pads. Verify the assembler's preview
-against the white dot and the [Vishay SiZ340DT drawing](https://www.vishay.com/docs/62877/siz340dt.pdf#page=1).
+**Bench prototype for review.** The circuit is routed and the fabrication files match the board. Low-battery gate drive, 4S braking spikes, dead time and thermal performance still need bench measurements. The branch name does not establish a 20 A rating.
 
 | Front | Back |
 | --- | --- |
-| [![Front of BB21 ESC](doc/bb21-front.png)](doc/bb21-front.png) | [![Back of BB21 ESC](doc/bb21-back.png)](doc/bb21-back.png) |
+| ![Front of the compact ESC](doc/compact-top.png) | ![Back of the compact ESC](doc/compact-bottom.png) |
 
-| Location | Fitted part | Assembly detail |
-| --- | --- | --- |
-| U1 | [AP7375-33FDCW-7](https://jlcpcb.com/partdetail/DiodesIncorporated-AP7375_33FDCW7/C44209887), C44209887 | 3.3 V for the four MCUs. Ground the exposed pad. The FDCWR variant has a different pinout. |
-| D1-D12 | [PMEG4010BEA,115](https://jlcpcb.com/partdetail/Nexperia-PMEG4010BEA115/C36975), C36975 | The white bracket marks pin 1, the cathode. The anode connects to battery voltage. |
+[Six-sheet schematic](doc/esc-4s.pdf) | [Design calculations and bench checks](doc/4s-design.md) | [BB21 programming](efmflash/README.md)
 
-The FD6288Q drivers have separate battery feeds. The [U1 layout notes](doc/dfn-trial.md)
-cover the thermal vias and package. The [bootstrap notes](doc/diodes.md)
-cover the reflow footprint and diode clearances. The [Option B review](doc/option-b.md)
-records the earlier SOT25 design, capacitor choices and remaining startup checks.
+## Design
 
-### Regulator temperature and bench checks
+- Four EFM8BB21 controllers, four FD6288Q drivers and twelve SiZ340DT dual MOSFETs. Each driver command has a 10k pull-down.
+- The battery feeds the bridges directly. The TI LMR54406 buck targets 7.36 V for the drivers, bootstrap diodes and AP7375 logic regulator. The rail follows a low pack with losses. The initial test window is 6.6 to 16.8 V at the board.
+- The original 3S outline measures 29.50 x 31.84 mm with 25.5 mm mounting pitch. This revision keeps the original twelve 0.80 mm motor castellations and a 3 mm pitch. Allow clearance beneath the 3 mm tall inductor.
+- Routed tracks use F.Cu, B.Cu and In3.Cu. In1.Cu and In4.Cu are ground planes. In2.Cu distributes battery power to all four bridges. Motor 1 has an additional front copper connection.
+- Plan for an external 470 uF 35 V low-ESR capacitor at TP1 and TP2 with short leads. This part is outside the assembly BOM.
 
-Temperatures here are estimated U1 junction temperatures in Celsius. At a
-45 mA load the regulator dissipates approximately (battery voltage - 3.3 V)
-times 0.045 A. The [AP7375 datasheet, pages 3 and 4](https://www.diodes.com/datasheet/download/AP7375.pdf#page=3)
-gives a recommended junction maximum of 125 C. The DFN thermal resistance of
-99.5 C/W was measured on a larger test board with 2 oz outer copper.
+![Buck regulator and input protection](doc/driver-supply.png)
 
-| Full battery | U1 loss | At 25 C local air | At 60 C local air |
-| --- | ---: | ---: | ---: |
-| 2S, 8.4 V | 0.230 W | 48 C | 83 C |
-| 3S, 12.6 V | 0.419 W | 67 C | 102 C |
+Open `openBLS_ESC.kicad_pro` in KiCad 10. Project footprints are in `kicad_misc`. The SiZ340DT render uses a generic package model. Check the actual copper, paste and pin numbering for assembly.
 
-The 45 mA load and air temperatures are assumptions. At 12.6 V and 60 C
-local air, 50 mA would give about 106 C on the reference board. Nearby FETs
-and reduced airflow can raise the temperature further. Measure the 3.3 V
-load and U1 temperature as all four channels warm up. A package surface
-reading alone cannot establish junction temperature. Allow for the difference
-when checking the thermal margin.
+## JLCPCB prototype files
 
-Check startup and gate timing at low current. Verify the floating driver
-supplies at low 2S voltage and high duty, then measure battery overshoot
-under braking on full 3S before increasing the load.
-
-## JLCPCB settings for a bench prototype
+Use the [Gerber and drill archive](production/openBLS_ESC.zip), [BOM](production/bom.csv) and [positions](production/positions.csv) from the same commit. The files in `gerbers-1s-2s-20x20/` belong to an older board.
 
 | Setting | Selection |
 | --- | --- |
-| Board | FR-4, 6 layers, 1.6 mm thick, 29.5 x 33 mm per board |
-| Copper | 1 oz outer and 1 oz inner |
-| Mask, silkscreen and finish | Green, white and ENIG recommended |
-| Minimum via hole / diameter | 0.30 / 0.50 mm |
-| Via Covering | Epoxy-Filled & Capped |
-| Castellated Holes | Yes, all 4 edges. Leave edge plating and gold fingers off. |
-| PCB Assembly | Standard, Both Sides, Panel by JLCPCB |
-| Review | Enable Confirm Production File and Confirm Parts Placement |
+| Board | FR-4, 6 layers, 1.6 mm, 29.50 x 31.84 mm |
+| Copper | 1 oz outer and 1 oz inner for evaluation |
+| Mask, silkscreen and finish | Green, white and ENIG |
+| Minimum via drill / diameter | 0.30 / 0.50 mm |
+| Via covering | Epoxy-filled and copper-capped, including via-in-pad |
+| Castellated holes | Yes on all four edges. No edge plating or gold fingers. |
+| Assembly | Standard, both sides, panel by JLCPCB |
+| Review | Confirm production files and parts placement |
 
-### PCB fabrication remarks
-
-```text
-Epoxy-fill and copper-cap all plated holes 0.35 mm and smaller, including holes in solder pads.
-```
-
-### PCB assembly remarks
+### PCB remarks
 
 ```text
-U2, U4, U6, U8 each use four 0.75 mm square center paste openings on 0.95 mm pitch. Please confirm any stencil changes before assembly.
+Epoxy-fill and copper-cap all plated holes 0.35 mm and smaller, including holes in solder pads. Keep panel tabs clear of all 18 castellations.
 ```
 
-### Before approving production
+### Assembly remarks
 
-- Check that panel tabs clear all 18 castellations and the four mounting holes stay open.
-- Review both sides for pin 1 on U1-U9 and FET1-FET12, and cathode orientation on D1-D12.
-- Confirm availability of the exact U1 part and check that its two exposed-pad vias are filled and copper-capped.
-- Check the [BB21 pads and stencil](doc/option-b.md#bb21-footprint) on both sides. Confirm mask bridges between pins and four paste windows per center pad.
-- Verify that the BOM and placement exports each cover 168 fitted references and that the BOM contains 15 unique part IDs.
+```text
+Keep the four center paste windows on each BB21. Please send both sides for placement review.
+```
 
-</details>
+### Before approving a prototype
+
+- Check the quoted stack, all four mounting holes and all 18 open castellations. Confirm the small plated holes in component pads will also be filled and capped.
+- Expect 202 placements, 105 on top and 97 on the bottom. The 22 BOM rows use 19 order codes. Some parts use two different land patterns.
+- Verify the two placement previews against the [schematic](doc/esc-4s.pdf) and PCB, especially pin 1 on U1 through U11 and FET1 through FET12, and the cathodes on D1 through D12. Confirm availability of the exact U1 regulator.
+- Check the [BB21 stencil](doc/option-b.md#bb21-footprint). Review any proposed substitutions against the voltage, DC bias and current assumptions in the [design review](doc/4s-design.md).
+- Arrange a current-limited first power-up and differential probing before committing to motor testing. Use the BB21 images in the flash notes. The BB10 images are incompatible.
+
+## License
+
+Forked from [fishpepper's tinyPEPPER2](http://fishpepper.de/projects/tinyPEPPER2). Published under the [CERN Open Hardware Licence v1.2](LICENSE). Retain attribution and release modifications under the same licence. Build and use at your own risk. No warranty is provided.
