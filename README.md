@@ -1,42 +1,88 @@
-# libreESC v0.2 -- a 4in1 BLHeli_S/Bluejay ESC -- 2-3S, 12A+ edition
+# libreESC v0.3 | 2S to 3S four-in-one ESC
 
-![Top-side KiCad render of the 2-3S ESC with six motor phase pads along each of the top and bottom edges](doc/openBLS_ESC_render.png)
+This six-layer board uses four EFM8BB21 controllers and targets DShot300
+with BLHeli_S or Bluejay. The design is based on the 1S to 2S [tinyPEPPER2](http://fishpepper.de/projects/tinyPEPPER2) by fishpepper.
 
-This branch reworks the original 1-2S, 4.8A board for higher current.
-Each channel uses an FD6288Q gate driver and three SIZ340DT dual N-channel
-half bridges with bootstrap high side drive.
+**Bench prototype.** Start at low current and work towards 12 A per channel.
+Continuous and burst current ratings still need hardware testing.
 
-The board measures 29.5 x 31.84 mm including the motor pad extensions. The mounting holes are 25.5 mm apart on both axes.
-Of course it also runs BLHeli_S / Bluejay.
+| Board | Firmware target | Files |
+| --- | --- | --- |
+| v0.3 (BB21) | `S_H_50` | [Fabrication ZIP](production/openBLS_ESC.zip) · [BOM](production/bom.csv) · [Placement](production/positions.csv) · [Flashing](efmflash/README.md) |
+| v0.2 (BB10) | `S_L_50` | [Tagged design](https://github.com/leshow/libreESC/tree/v0.2) · [Production files](https://github.com/leshow/libreESC/tree/v0.2/production) · [Firmware](https://github.com/leshow/libreESC/tree/v0.2/efmflash) |
 
-Key features:
+Use fabrication and assembly files from the same commit. Older placement drawings predate the BB21 layout.
+Fit a high-ripple, low-ESR **470 uF, 35 V electrolytic** directly across
+TP1 (+) and TP2 (-) with short battery leads. Order it separately.
 
-- 25.5x25.5mm hole-to-hole spacing
-- BLHeli_S / Bluejay with DSHOT300
-- 2S or 3S operation (the gate driver needs at least 5V, so 1S does not work)
-- designed for 12A per motor spikes to 20A (not yet tested)
-- motor pads grouped per ESC on the top and bottom edges, RC inputs on the left edge, battery pads on the right edge
+Each channel uses an EFM8BB21F16G-C-QFN20R, an FD6288Q gate driver and three
+SiZ340DT dual N-channel half bridges. The board is 29.5 x 31.84 mm including
+the motor pads, with 25.5 mm mounting centers. RC inputs are on the left and
+battery pads on the right. The motor pads are grouped along the top and bottom.
 
 This work is published under the CERN open hardware license v1.2.
 Feel free to use the design - but make sure to give proper credit
 and release all modifications under the same license!
-See LICENSE.txt for details!
+See [LICENSE](LICENSE) for details.
 
 THIS COMES WITH NO WARRANTY! BUILD, FLY, AND USE AT YOUR OWN RISK!
 
-## Build your own
+## Review the design
 
-For the current six-layer 2-3S board, use the [fabrication ZIP](production/openBLS_ESC.zip).
-For assembly, use the [BOM](production/bom.csv) and [placement file](production/positions.csv) from the same export.
+Open `openBLS_ESC.kicad_pro` in KiCad 10. The local footprints are in `kicad_misc`.
+See the [BB21 flash and recovery notes](efmflash/README.md).
+The files in `gerbers-1s-2s-20x20/` belong to the original smaller four-layer board.
 
-The [archived fabrication files](gerbers-1s-2s-20x20/) are for an earlier four-layer 1S/2S board with a 25x25 mm main outline and approximately 20 mm mounting-hole spacing.
+### Current layout
 
-Make sure to init the git submodule for the libraries in the
-kicad_misc directory by calling git submodule init && git submodule update.
-You will have to use a recent kicad version, i used the commit #efdfaeb
-when i designed this circuit board. Older versions will probably not work.
+**FET orientation.** The white PCB dot marks pin 1 (G1) on FET1-FET12.
+Viewed from the fitted side with the labels upright, pin 1 is at the
+lower left on the top row and upper right on the bottom row.
 
-## Ordering from JLCPCB
+The generic DFN model is rotated -90 degrees about Z to align its dot
+with pin 1. This rotation applies only to the 3D model. The actual
+PowerPAIR package has two exposed pads. Verify the assembler's preview
+against the white dot and the [Vishay SiZ340DT drawing](https://www.vishay.com/docs/62877/siz340dt.pdf#page=1).
+
+| Front | Back |
+| --- | --- |
+| [![Front of BB21 ESC](doc/bb21-front.png)](doc/bb21-front.png) | [![Back of BB21 ESC](doc/bb21-back.png)](doc/bb21-back.png) |
+
+| Location | Fitted part | Assembly detail |
+| --- | --- | --- |
+| U1 | [AP7375-33FDCW-7](https://jlcpcb.com/partdetail/DiodesIncorporated-AP7375_33FDCW7/C44209887), C44209887 | 3.3 V for the four MCUs. Ground the exposed pad. The FDCWR variant has a different pinout. |
+| D1-D12 | [PMEG4010BEA,115](https://jlcpcb.com/partdetail/Nexperia-PMEG4010BEA115/C36975), C36975 | The white bracket marks pin 1, the cathode. The anode connects to battery voltage. |
+
+The FD6288Q drivers have separate battery feeds. The [U1 layout notes](doc/dfn-trial.md)
+cover the thermal vias and package. The [bootstrap notes](doc/diodes.md)
+cover the reflow footprint and diode clearances. The [Option B review](doc/option-b.md)
+records the earlier SOT25 design, capacitor choices and remaining startup checks.
+
+### Regulator temperature and bench checks
+
+Temperatures here are estimated U1 junction temperatures in Celsius. At a
+45 mA load the regulator dissipates approximately (battery voltage - 3.3 V)
+times 0.045 A. The [AP7375 datasheet, pages 3 and 4](https://www.diodes.com/datasheet/download/AP7375.pdf#page=3)
+gives a recommended junction maximum of 125 C. The DFN thermal resistance of
+99.5 C/W was measured on a larger test board with 2 oz outer copper.
+
+| Full battery | U1 loss | At 25 C local air | At 60 C local air |
+| --- | ---: | ---: | ---: |
+| 2S, 8.4 V | 0.230 W | 48 C | 83 C |
+| 3S, 12.6 V | 0.419 W | 67 C | 102 C |
+
+The 45 mA load and air temperatures are assumptions. At 12.6 V and 60 C
+local air, 50 mA would give about 106 C on the reference board. Nearby FETs
+and reduced airflow can raise the temperature further. Measure the 3.3 V
+load and U1 temperature as all four channels warm up. A package surface
+reading alone cannot establish junction temperature. Allow for the difference
+when checking the thermal margin.
+
+Check startup and gate timing at low current. Verify the floating driver
+supplies at low 2S voltage and high duty, then measure battery overshoot
+under braking on full 3S before increasing the load.
+
+## JLCPCB settings for a bench prototype
 
 | Setting | Selection |
 | --- | --- |
@@ -55,13 +101,16 @@ when i designed this circuit board. Older versions will probably not work.
 Epoxy-fill and copper-cap all plated holes 0.35 mm and smaller, including holes in solder pads.
 ```
 
-Leave **PCB assembly remarks** blank.
+### PCB assembly remarks
+
+```text
+U2, U4, U6, U8 each use four 0.75 mm square center paste openings on 0.95 mm pitch. Please confirm any stencil changes before assembly.
+```
 
 ### Before approving production
 
 - Check that panel tabs clear all 18 castellations and the four mounting holes stay open.
 - Review both sides for pin 1 on U1-U9 and FET1-FET12, and cathode orientation on D1-D12.
-
-## Flash BLHeli_S
-
-look in efmflash dir
+- Confirm availability of the exact U1 part and check that its two exposed-pad vias are filled and copper-capped.
+- Check the [BB21 pads and stencil](doc/option-b.md#bb21-footprint) on both sides. Confirm mask bridges between pins and four paste windows per center pad.
+- Verify that the BOM and placement exports each cover 168 fitted references and that the BOM contains 15 unique part IDs.
