@@ -1,6 +1,6 @@
 # libreESC v0.4 compact 2S to 4S prototype
 
-**Bench prototype for review.** The circuit is routed and the fabrication files match the board. Low-battery gate drive, 4S braking spikes, dead time and thermal performance still need bench measurements. The branch name does not establish a 20 A rating.
+**Bench prototype for standard 2S to 4S LiPo packs.** Use 6.6 to 16.8 V at the board for initial evaluation. Low pack voltage, sustained high duty, braking spikes and thermal limits need instrumented testing. The 20A_4s branch has no verified continuous or burst current rating.
 
 | Front | Back |
 | --- | --- |
@@ -10,15 +10,23 @@
 
 ## Design
 
-- Four EFM8BB21 controllers, four FD6288Q drivers and twelve SiZ340DT dual MOSFETs. Each driver command has a 10k pull-down.
-- The battery feeds the bridges directly. The TI LMR54406 buck targets 7.36 V for the drivers, bootstrap diodes and AP7375 logic regulator. The rail follows a low pack with losses. The initial test window is 6.6 to 16.8 V at the board.
+- Four EFM8BB21 controllers, four FD6288Q drivers and 24 DOY180N03T single MOSFETs (C49441966). Each phase uses a high-side and a low-side device on opposite faces, six phase vias, 10 ohm series gate resistors and 10k gate-to-source resistors. Each driver command has a 10k pull-down.
+- The battery feeds the bridges directly. The TI LMR54406 buck targets 7.36 V for the drivers, bootstrap diodes and AP7375 logic regulator. The rail follows a low pack with losses.
 - The original 3S outline measures 29.50 x 31.84 mm with 25.5 mm mounting pitch. This revision keeps the original twelve 0.80 mm motor castellations and a 3 mm pitch. Allow clearance beneath the 3 mm tall inductor.
-- Routed tracks use F.Cu, B.Cu and In3.Cu. In1.Cu and In4.Cu are ground planes. In2.Cu distributes battery power to all four bridges. Motor 1 has an additional front copper connection.
+- Routed tracks use F.Cu, B.Cu and In3.Cu. In1.Cu and In4.Cu are ground planes. In2.Cu distributes battery power to all four bridges. In3.Cu also carries a second battery pour. All six copper layers are 1 oz.
 - Plan for an external 470 uF 35 V low-ESR capacitor at TP1 and TP2 with short leads. This part is outside the assembly BOM.
 
 ![Buck regulator and input protection](doc/driver-supply.png)
 
-Open `openBLS_ESC.kicad_pro` in KiCad 10. Project footprints are in `kicad_misc`. The SiZ340DT render uses a generic package model. Check the actual copper, paste and pin numbering for assembly.
+Open `openBLS_ESC.kicad_pro` in KiCad 10. Each circled transistor symbol includes its body diode. On each motor sheet the upper device connects to battery positive and the lower device to ground. The midpoint is the motor phase. D1 to D12 are separate bootstrap diodes.
+
+### Gate drive and 2S testing
+
+Start with the bundled Bluejay v0.21.0 S_H_50 image at 24 kHz for bench evaluation. The nominal PWM timing offset is about 1.02 us at 49 MHz. Measure both gates relative to their sources to verify non-overlap. At 6.6 V under load the estimated bootstrap voltage is 5.67 V after 41.7 us without a recharge. At 6.0 V it falls to 5.10 V and reaches the 5 V operating minimum in about 0.17 ms. Battery sag and incomplete recharging can exhaust that margin. See the [timing and bootstrap calculations](doc/4s-design.md#2-depleted-2s-and-bootstrap-charge).
+
+### MOSFET footprint
+
+The [DOY180N03T footprint](kicad_misc/custom.pretty/DOY180N03T.kicad_mod) uses copper from the **JLCEDA/EasyEDA Official Library** via [JLCEDA](https://lceda.cn/) and [EasyEDA](https://easyeda.com/), contributed by LCSC for [C49441966](https://easyeda.com/api/products/C49441966/components?version=6.5.22). The package origin, graphics and split drain stencil are adapted for this board. The local STEP model is a visual aid. Check pin 1 and dimensions against the [Doingter drawing](https://www.lcsc.com/product-detail/C49441966.html). See [CAD attribution](kicad_misc/3d/DOY180N03T-source.txt).
 
 ## JLCPCB prototype files
 
@@ -44,15 +52,15 @@ Epoxy-fill and copper-cap all plated holes 0.35 mm and smaller, including holes 
 ### Assembly remarks
 
 ```text
-Keep the four center paste windows on each BB21. Please send both sides for placement review.
+Keep four center paste windows on each BB21 and each Q1-Q24 drain. Verify pin 1 and diode polarity. Send both sides for placement review.
 ```
 
 ### Before approving a prototype
 
 - Check the quoted stack, all four mounting holes and all 18 open castellations. Confirm the small plated holes in component pads will also be filled and capped.
-- Expect 202 placements, 105 on top and 97 on the bottom. The 22 BOM rows use 19 order codes. Some parts use two different land patterns.
-- Verify the two placement previews against the [schematic](doc/esc-4s.pdf) and PCB, especially pin 1 on U1 through U11 and FET1 through FET12, and the cathodes on D1 through D12. Confirm availability of the exact U1 regulator.
-- Check the [BB21 stencil](doc/option-b.md#bb21-footprint). Review any proposed substitutions against the voltage, DC bias and current assumptions in the [design review](doc/4s-design.md).
+- Expect 214 placements, 111 on top and 103 on the bottom. The 22 BOM rows use 19 order codes. Some parts use two different land patterns.
+- Verify the two placement previews against the [schematic](doc/esc-4s.pdf) and PCB, especially pin 1 on U1 through U11 and Q1 through Q24, and the cathodes on D1 through D12. Confirm 12 MOSFETs on each side. An odd Q number is high-side and the following even number is low-side. Check the exact U1 regulator.
+- Confirm four center windows plus four drain lead openings per MOSFET. Check the [BB21 stencil](doc/option-b.md#bb21-footprint). Review any proposed substitutions against the voltage, DC bias and current assumptions in the [design review](doc/4s-design.md).
 - Arrange a current-limited first power-up and differential probing before committing to motor testing. Use the BB21 images in the flash notes. The BB10 images are incompatible.
 
 ## License
