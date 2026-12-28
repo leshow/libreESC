@@ -6,14 +6,14 @@ The 2S to 4S range is a bench target. See the [current board and renders](../REA
 
 | Measure | 3S source | Previous 4S dual MOSFET | 4S single MOSFET |
 | --- | ---: | ---: | ---: |
-| Overall size in mm | 29.50 x 31.8368 | same | same |
+| Overall size in mm | 29.50 x 31.8368 | same | 30.50 x 34.4368 |
 | Mount pitch in mm | 25.5 | 25.5 | 25.5 |
 | Layers | 6 | 6 | 6 |
 | Placements | 168 | 202 | 214 |
 | Unique order codes | 15 | 19 | 19 |
 | Vias | 363 | 375 | 360 |
 
-The 4S design adds a buck supply for the drivers, bootstrap diodes and logic regulator plus input protection. The pack feeds the bridges directly. The back EMF divider low legs are 1.5k. The [OpenESC mini schematic](https://github.com/OpenDrone-hw/OpenESC-20x20/blob/790e3ad02ca86814ed8864a36b2fbec5a318327e/hardware/4in1-mini.kicad_sch) provided a converter reference. The motor pads and mounting holes retain their original locations.
+The 4S design adds a buck supply for the drivers, bootstrap diodes and logic regulator plus input protection. The pack feeds the bridges directly. The back EMF divider low legs are 1.5k. The [OpenESC mini schematic](https://github.com/OpenDrone-hw/OpenESC-20x20/blob/790e3ad02ca86814ed8864a36b2fbec5a318327e/hardware/4in1-mini.kicad_sch) provided a converter reference. The motor tabs extend 1.30 mm at each end and the signal tab extends 1.00 mm to the left. The battery pads and mounting holes remain in place.
 
 This revision replaces twelve SiZ340DT packages with 24 [DOY180N03T](https://www.lcsc.com/product-detail/C49441966.html) singles. For former bridge number n, Q(2n-1) is high-side and Q(2n) is low-side. Source pins 1 to 3 share a net. Pin 4 is gate. One continuous drain land numbered 5 spans terminals 5 to 8 and the exposed drain. No new order codes beyond the MOSFET swap are needed. The board has no measured current rating.
 
@@ -77,9 +77,10 @@ Verify soft start while charging C43, four local driver bypasses and twelve floa
 
 ## Layout and release checks
 
-- All 28 Edge.Cuts elements, terminal locations and mounting holes match baa0c61. F.Cu, B.Cu and In3.Cu carry tracks. In1 and In4 carry ground. In2 distributes battery power and a second battery pour shares In3. All six layers use 35 um copper.
-- Each pair uses six staggered phase vias. Phase C high-side drive and return pass inside the mounting hole. The longest resistor-to-gate pad spacing is still phase C low side at 4.39 mm. Probe that phase early. Check phase B ground vias for heating under simultaneous load.
-- The [footprint source](../README.md#mosfet-footprint) provides one continuous drain land. Four center stencil openings of 0.76 x 0.96 mm cover about 64 percent of the central rectangle. Four 0.48 x 0.34 mm drain lead openings bring total paste coverage to 65.5 percent of the 5.45 square mm drain. The [SON assembly guide, section 4.4](https://www.ti.com/lit/an/slua271c/slua271c.pdf#page=11) informed this trial. Confirm the assembler retains the window pattern, fills the small plated holes and checks for voids.
+- Check the mounting hardware on both faces. Moving R9/R15, R33/R39, R57/R63 and R81/R87 puts the closest resistor pad 1.83 mm from each hole center, up from 1.36 mm. A centered 3 mm diameter spacer leaves only 0.05 mm to a maximum-width FET before placement and hole tolerances. A flat 4 mm spacer overlaps the FET. Verify actual fit and use insulated hardware with adequate clearance.
+- F.Cu, B.Cu and In3.Cu carry tracks. In1 and In4 carry ground. In2 distributes battery power and a second battery pour shares In3. All six layers use 35 um copper.
+- Each pair uses six staggered phase vias. The phase C high-side gate route passes between the FET and the mounting hole. The longest resistor-to-gate pad spacing is still phase C low side at 4.44 mm. Probe that phase early. Check phase B ground vias for heating under simultaneous load.
+- The central drain copper is 2.352 mm wide. The [Doingter package drawing, page 6](https://datasheet.lcsc.com/datasheet/pdf/667f002449f40083d59823f27a49aa90.pdf?productCode=C49441966#page=6) gives a nominal 2.55 mm exposed drain. Confirm the land and stencil with the assembler. The [footprint source](../README.md#mosfet-footprint) provides one continuous drain land. Four center stencil openings of 0.76 x 0.96 mm cover about 64 percent of the central rectangle. Four 0.48 x 0.34 mm drain lead openings bring total paste coverage to 65.5 percent of the 5.45 square mm drain. The [SON assembly guide, section 4.4](https://www.ti.com/lit/an/slua271c/slua271c.pdf#page=11) informed this trial. Confirm the assembler retains the window pattern, fills the small plated holes and checks for voids.
 - Compared with the dual design, all 171 net groups match after remapping 712 terminals. The 24 gate paths, 12 bootstrap paths and 12 phase taps were checked against the exported netlist. KiCad 10.0.8 reported zero ERC, DRC, parity and unconnected findings using existing project settings.
 - Start with current limiting, motors disconnected and propellers removed. No hardware, thermal or EMI tests have been performed.
 

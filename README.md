@@ -12,7 +12,8 @@
 
 - Four EFM8BB21 controllers, four FD6288Q drivers and 24 DOY180N03T single MOSFETs (C49441966). Each phase uses a high-side and a low-side device on opposite faces, six phase vias, 10 ohm series gate resistors and 10k gate-to-source resistors. Each driver command has a 10k pull-down.
 - The battery feeds the bridges directly. The TI LMR54406 buck targets 7.36 V for the drivers, bootstrap diodes and AP7375 logic regulator. The rail follows a low pack with losses.
-- The original 3S outline measures 29.50 x 31.84 mm with 25.5 mm mounting pitch. This revision keeps the original twelve 0.80 mm motor castellations and a 3 mm pitch. Allow clearance beneath the 3 mm tall inductor.
+- The outline measures 30.50 x 34.44 mm including the tabs. The four 2.00 mm mounting holes remain on a 25.5 mm square. Check the frame, the 3 mm tall underside inductor and the [mounting hardware clearance](doc/4s-design.md#layout-and-release-checks) before ordering.
+- All twelve motor labels and signals 1 to 4 are on the front. Motor pads have 0.80 mm castellations at 3 mm pitch within each bank. The signal pads have 2.54 mm pitch. Battery polarity is marked on both faces.
 - Routed tracks use F.Cu, B.Cu and In3.Cu. In1.Cu and In4.Cu are ground planes. In2.Cu distributes battery power to all four bridges. In3.Cu also carries a second battery pour. All six copper layers are 1 oz.
 - Plan for an external 470 uF 35 V low-ESR capacitor at TP1 and TP2 with short leads. This part is outside the assembly BOM.
 
@@ -34,7 +35,7 @@ Use the [Gerber and drill archive](production/openBLS_ESC.zip), [BOM](production
 
 | Setting | Selection |
 | --- | --- |
-| Board | FR-4, 6 layers, 1.6 mm, 29.50 x 31.84 mm |
+| Board | FR-4, 6 layers, 1.6 mm, 30.50 x 34.44 mm |
 | Copper | 1 oz outer and 1 oz inner for evaluation |
 | Mask, silkscreen and finish | Green, white and ENIG |
 | Minimum via drill / diameter | 0.30 / 0.50 mm |
