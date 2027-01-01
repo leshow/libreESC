@@ -1,10 +1,24 @@
+# Corner motor pads
+
+**Local layout trial only.** The four 3.00 mm non-plated holes sit on the original 25.50 mm square. The production files and original design notes below still describe 20A_4s at 1bae7c1. Do not use those files to order this trial.
+
+The board measures 38.80 x 38.80 mm. Each motor has three 1.00 mm castellations on a 6.65 mm radius arc centered on its mount. Adjacent drill centers are 3.00 mm apart. Each rectangular land moves 0.06 mm inward relative to its castellation to maintain clearance at the curved edge. The closest gap between adjacent motor pads is about 0.66 mm. The 1.80 x 1.30 mm lands and phase labels appear on both faces. Eight phase C MOSFETs moved. The other sixteen and all four drivers kept their positions.
+
+The nearest component courtyard starts 2.88 mm from each hole center. A 5 mm flange has 0.38 mm radial clearance. A 6 mm flange overlaps the diode courtyard by 0.12 mm. The circles on Cmts.User show a 5 mm flange. Check the actual grommet, frame envelope and motor wire access.
+
+Phase A runs on In3.Cu and phase B on In2.Cu, sharing space with the battery pours. Check current paths, switching loops, temperature and the curved edge castellations before fabrication.
+
+| Trial front | Trial back |
+| --- | --- |
+| ![Front](doc/compact-top.png) | ![Back](doc/compact-bottom.png) |
+
+---
+
+## Original design notes
+
 # libreESC v0.4 compact 2S to 4S prototype
 
 **Bench prototype for standard 2S to 4S LiPo packs.** Use 6.6 to 16.8 V at the board for initial evaluation. Low pack voltage, sustained high duty, braking spikes and thermal limits need instrumented testing. The 20A_4s branch has no verified continuous or burst current rating.
-
-| Front | Back |
-| --- | --- |
-| ![Front of the compact ESC](doc/compact-top.png) | ![Back of the compact ESC](doc/compact-bottom.png) |
 
 [Six-sheet schematic](doc/esc-4s.pdf) | [Design calculations and bench checks](doc/4s-design.md) | [BB21 programming](efmflash/README.md)
 
