@@ -9390,6 +9390,19 @@
 				)
 			)
 		)
+		(property "FT Rotation Offset" "-90"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "aab6d6d6-73e5-5d83-80c8-e5269054b59d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property "MPN" "AP7375-33FDCW-7"
 			(at 0 0 0)
 			(unlocked yes)
@@ -10107,6 +10120,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "5a0339e1-78d3-4d21-91ba-36a47d9fc291")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "FT Rotation Offset" "-90"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d847581e-6aea-593b-a257-3257a85cff9b")
 			(effects
 				(font
 					(size 1 1)
@@ -11034,6 +11060,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "af614be5-c7a2-449c-8373-c2f2963136c8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "FT Rotation Offset" "-90"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "86a15f6b-a56c-535c-871e-15aa95f34fae")
 			(effects
 				(font
 					(size 1 1)
@@ -12783,6 +12822,19 @@
 				)
 			)
 		)
+		(property "FT Rotation Offset" "-90"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "267bb154-d74b-5bf2-8d91-84f76d561f60")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/00000000-0000-0000-0000-000057fb3af9/e300867b-15e7-41cf-9c85-ed404ca43797")
 		(sheetname "/single esc 4/")
 		(sheetfile "single_esc.kicad_sch")
@@ -14081,6 +14133,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "c9b3e654-06ea-48f6-bfbf-f76632456385")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "FT Rotation Offset" "-90"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b9ed6386-73d8-57cf-b455-7c2084bab621")
 			(effects
 				(font
 					(size 1 1)
@@ -16101,6 +16166,19 @@
 				)
 			)
 		)
+		(property "FT Rotation Offset" "-90"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6334aaf1-f7ab-5c95-bc48-b3bd91c5c6a1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/00000000-0000-0000-0000-000057fb3aac/506d06af-a2c6-46be-9b68-26d8c4ebb4de")
 		(sheetname "/single esc 3/")
 		(sheetfile "single_esc.kicad_sch")
@@ -16832,6 +16910,19 @@
 				)
 			)
 		)
+		(property "FT Rotation Offset" "-90"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7522c651-cf05-55fb-b60d-011c1823d8d0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/00000000-0000-0000-0000-000057fb3aac/f1c47398-a062-488e-aef4-ee3b95ee27b9")
 		(sheetname "/single esc 3/")
 		(sheetfile "single_esc.kicad_sch")
@@ -17204,6 +17295,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "dda458d5-386b-4b1c-9a39-b0797cb964e2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "FT Rotation Offset" "-90"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "33a9101b-119a-5b18-bd43-c430a309ef96")
 			(effects
 				(font
 					(size 1 1)
@@ -18384,6 +18488,19 @@
 				)
 			)
 		)
+		(property "FT Rotation Offset" "-90"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "26ebb7dd-31fc-5084-800c-480117773eb6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/00000000-0000-0000-0000-000057f7b0c0/12a59609-7f93-425f-a6fb-d6bacfd2f56a")
 		(sheetname "/single esc 2/")
 		(sheetfile "single_esc.kicad_sch")
@@ -19471,6 +19588,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "19406872-f81c-470e-995a-ed4050701318")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "FT Rotation Offset" "-90"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "382f0761-5cc0-5151-9d83-e93ecd2ec047")
 			(effects
 				(font
 					(size 1 1)
@@ -20770,6 +20900,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "e54acb94-1905-4f3e-940c-a11e35cfb861")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "FT Rotation Offset" "-90"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9558df6f-9d52-5c6e-9848-a5e8fdffcf03")
 			(effects
 				(font
 					(size 1 1)
@@ -22212,6 +22355,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "cfb92269-8589-42dd-8769-18e3b9692647")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "FT Rotation Offset" "-90"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7b6226e0-db71-562a-88a4-e0150c0d1fd5")
 			(effects
 				(font
 					(size 1 1)
@@ -23975,6 +24131,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "1493d2c0-e21c-495e-8727-c8e9e2042769")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "FT Rotation Offset" "-90"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "82a09ea7-8997-5881-aebf-38b36c0939cf")
 			(effects
 				(font
 					(size 1 1)
@@ -27166,6 +27335,19 @@
 				)
 			)
 		)
+		(property "FT Rotation Offset" "-90"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "66df6479-e1b5-524b-9bba-c5e33844f029")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/00000000-0000-0000-0000-000057f7b0c0/506d06af-a2c6-46be-9b68-26d8c4ebb4de")
 		(sheetname "/single esc 2/")
 		(sheetfile "single_esc.kicad_sch")
@@ -27538,6 +27720,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "7a6ce39d-eebb-4909-afcf-dd8617a911ec")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "FT Rotation Offset" "-90"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "aa3c0157-b4e9-5a49-b393-5afff6000e66")
 			(effects
 				(font
 					(size 1 1)
@@ -37178,6 +37373,20 @@
 				(justify mirror)
 			)
 		)
+		(property "FT Rotation Offset" "-90"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "554cb0c6-a483-527c-a549-81c63bf77b2d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/00000000-0000-0000-0000-000057fb3af9/12a59609-7f93-425f-a6fb-d6bacfd2f56a")
 		(sheetname "/single esc 4/")
 		(sheetfile "single_esc.kicad_sch")
@@ -37758,6 +37967,20 @@
 				(justify mirror)
 			)
 		)
+		(property "FT Rotation Offset" "-90"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "0f98210f-cc40-5c06-9f42-250344c309ee")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/00000000-0000-0000-0000-000057f7ac44/469dba2d-87f1-4d13-878c-af3ad8253a21")
 		(sheetname "/single esc 1/")
 		(sheetfile "single_esc.kicad_sch")
@@ -38135,6 +38358,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "9d45f9bb-a4c4-4f08-9186-f978c5c2e60a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "FT Rotation Offset" "-90"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "386df2db-b60b-539a-8c38-53e8a02160e2")
 			(effects
 				(font
 					(size 1 1)
@@ -40900,6 +41137,20 @@
 				(justify mirror)
 			)
 		)
+		(property "FT Rotation Offset" "-90"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "ccc77306-ead4-503d-a8ff-32c8169f0956")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/00000000-0000-0000-0000-000057f7b0c0/bd330026-d8c8-4360-861f-a72673241ba5")
 		(sheetname "/single esc 2/")
 		(sheetfile "single_esc.kicad_sch")
@@ -41790,6 +42041,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "6f1ac010-7ab7-4ce5-a20a-ecd32ced6729")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "FT Rotation Offset" "-90"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "6f517ff1-16fe-5eee-ba1a-423c01cec355")
 			(effects
 				(font
 					(size 1 1)
@@ -42939,6 +43204,20 @@
 				(justify mirror)
 			)
 		)
+		(property "FT Rotation Offset" "-90"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "f41af3a5-4c66-5352-a7b6-b0dc9ac82185")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/00000000-0000-0000-0000-000057f7ac44/f1c47398-a062-488e-aef4-ee3b95ee27b9")
 		(sheetname "/single esc 1/")
 		(sheetfile "single_esc.kicad_sch")
@@ -43495,6 +43774,20 @@
 				(justify mirror)
 			)
 		)
+		(property "FT Rotation Offset" "-90"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "c915a982-befb-5f59-8f29-b66baf7ed12b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/00000000-0000-0000-0000-000057fb3af9/f1c47398-a062-488e-aef4-ee3b95ee27b9")
 		(sheetname "/single esc 4/")
 		(sheetfile "single_esc.kicad_sch")
@@ -43872,6 +44165,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "6ccfa730-e109-4d2b-8167-2d2acb65eb0b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "FT Rotation Offset" "-90"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "5b734a67-68c7-5765-b73b-1bc84675eac6")
 			(effects
 				(font
 					(size 1 1)
@@ -45710,6 +46017,20 @@
 				(justify mirror)
 			)
 		)
+		(property "FT Rotation Offset" "-90"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "00d4babb-157b-5500-915f-d7f4e60cd4b2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/00000000-0000-0000-0000-000057fb3aac/e300867b-15e7-41cf-9c85-ed404ca43797")
 		(sheetname "/single esc 3/")
 		(sheetfile "single_esc.kicad_sch")
@@ -46948,6 +47269,20 @@
 				(justify mirror)
 			)
 		)
+		(property "FT Rotation Offset" "-90"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "a3adb849-0084-5664-8cd1-80f12b9510e2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/00000000-0000-0000-0000-000057f7ac44/12a59609-7f93-425f-a6fb-d6bacfd2f56a")
 		(sheetname "/single esc 1/")
 		(sheetfile "single_esc.kicad_sch")
@@ -47719,6 +48054,20 @@
 				(justify mirror)
 			)
 		)
+		(property "FT Rotation Offset" "-90"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "62e8a7ff-6bdf-5c92-b8b4-7ea7ee93c811")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/00000000-0000-0000-0000-000057f7b0c0/e675c9c8-9662-44dd-9824-c7531dd21e7f")
 		(sheetname "/single esc 2/")
 		(sheetfile "single_esc.kicad_sch")
@@ -48267,6 +48616,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "61cb1045-f9e6-4445-ba72-05ee014171b4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "FT Rotation Offset" "-90"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "1528e42c-a6fb-562f-ab8c-c4333a6f8eef")
 			(effects
 				(font
 					(size 1 1)
@@ -49014,6 +49377,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "2209f6e4-d400-4fa0-a3f6-b8ae4d3efc22")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "FT Rotation Offset" "-90"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "36d90eed-4da5-57ee-a359-fb451fd6467b")
 			(effects
 				(font
 					(size 1 1)
@@ -50572,6 +50949,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "70dab95b-0177-4c78-a001-6b6b1aea5881")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "FT Rotation Offset" "-90"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "c1fefd5d-a3eb-56b7-9210-66a910a707a9")
 			(effects
 				(font
 					(size 1 1)
