@@ -1,12 +1,11 @@
-# Flashing libreESC v0.3 via the BB21 factory UART bootloader
+# Flashing libreESC v0.4 via the BB21 factory UART bootloader
 
-Use `S_H_50` images for the EFM8BB21F16G-C-QFN20R on v0.3.
+Use `S_H_50` images for the EFM8BB21F16G-C-QFN20R on v0.3 and v0.4.
 The `S_L_50` files are for the BB10 on [v0.2](https://github.com/leshow/libreESC/tree/v0.2/efmflash).
 Do not load them onto a BB21.
 
-The v0.2 flashing notes use older reference numbers. Both v0.2 and v0.3
-use U2, U4, U6 and U8 with RC inputs TP3 through TP6. Check the MCU
-before choosing firmware.
+The same reference numbers U2, U4, U6 and U8 appear on both BB10 and BB21
+boards. Check the MCU before choosing firmware.
 
 The [Bluejay S layout](https://github.com/bird-sanctuary/bluejay/blob/v0.21.0/src/Layouts/S.inc)
 matches the RC, phase comparator, neutral and active-high gate signals.
@@ -33,7 +32,7 @@ gate states through reset before programming. Stop if the bridge draws unexpecte
 Use a 3.3 V logic UART with common ground and separate TX and RX.
 Leave adapter power disconnected. Prevent the adapter from driving an unpowered MCU.
 
-| Channel | MCU | Adapter TX to P0.5 via 1k | Adapter RX from P0.4 (pin 18) | C2CK / reset | C2D  |
+| Channel | MCU | Adapter TX to P0.5 (pin 17) via 1k | Adapter RX from P0.4 (pin 18) | C2CK / reset | C2D  |
 | ------- | --- | ------------------------- | -------------------- | ------------ | ---- |
 | 1       | U2  | TP3                       | BL_TX1               | TP7          | TP8  |
 | 2       | U4  | TP4                       | BL_TX2               | TP9          | TP10 |

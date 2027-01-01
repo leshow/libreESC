@@ -1,116 +1,83 @@
-# libreESC v0.3 | 2S to 3S four-in-one ESC
+# libreESC v0.4 compact 2S to 4S prototype
 
-This six-layer board uses four EFM8BB21 controllers and targets DShot300
-with BLHeli_S or Bluejay. The design is based on the 1S to 2S [tinyPEPPER2](http://fishpepper.de/projects/tinyPEPPER2) by fishpepper.
-
-**Bench prototype.** Start at low current and work towards 12 A per channel.
-Continuous and burst current ratings still need hardware testing.
-
-| Board | Firmware target | Files |
-| --- | --- | --- |
-| v0.3 (BB21) | `S_H_50` | [Fabrication ZIP](production/openBLS_ESC.zip) · [BOM](production/bom.csv) · [Placement](production/positions.csv) · [Flashing](efmflash/README.md) |
-| v0.2 (BB10) | `S_L_50` | [Tagged design](https://github.com/leshow/libreESC/tree/v0.2) · [Production files](https://github.com/leshow/libreESC/tree/v0.2/production) · [Firmware](https://github.com/leshow/libreESC/tree/v0.2/efmflash) |
-
-Use fabrication and assembly files from the same commit. Older placement drawings predate the BB21 layout.
-Fit a high-ripple, low-ESR **470 uF, 35 V electrolytic** directly across
-TP1 (+) and TP2 (-) with short battery leads. Order it separately.
-
-Each channel uses an EFM8BB21F16G-C-QFN20R, an FD6288Q gate driver and three
-SiZ340DT dual N-channel half bridges. The board is 29.5 x 31.84 mm including
-the motor pads, with 25.5 mm mounting centers. RC inputs are on the left and
-battery pads on the right. The motor pads are grouped along the top and bottom.
-
-This work is published under the CERN open hardware license v1.2.
-Feel free to use the design - but make sure to give proper credit
-and release all modifications under the same license!
-See [LICENSE](LICENSE) for details.
-
-THIS COMES WITH NO WARRANTY! BUILD, FLY, AND USE AT YOUR OWN RISK!
-
-## Review the design
-
-Open `openBLS_ESC.kicad_pro` in KiCad 10. The local footprints are in `kicad_misc`.
-See the [BB21 flash and recovery notes](efmflash/README.md).
-The files in `gerbers-1s-2s-20x20/` belong to the original smaller four-layer board.
-
-### Current layout
-
-**FET orientation.** The white PCB dot marks pin 1 (G1) on FET1-FET12.
-Viewed from the fitted side with the labels upright, pin 1 is at the
-lower left on the top row and upper right on the bottom row.
-
-The generic DFN model is rotated -90 degrees about Z to align its dot
-with pin 1. This rotation applies only to the 3D model. The actual
-PowerPAIR package has two exposed pads. Verify the assembler's preview
-against the white dot and the [Vishay SiZ340DT drawing](https://www.vishay.com/docs/62877/siz340dt.pdf#page=1).
+**Bench prototype for standard 2S to 4S LiPo packs.** Use 6.6 to 16.8 V at the board for initial evaluation. Low pack voltage, sustained high duty, braking spikes and thermal limits need instrumented testing. This revision has no verified continuous or burst current rating.
 
 | Front | Back |
 | --- | --- |
-| [![Front of BB21 ESC](doc/bb21-front.png)](doc/bb21-front.png) | [![Back of BB21 ESC](doc/bb21-back.png)](doc/bb21-back.png) |
+| ![Front of the compact ESC](doc/compact-top.png) | ![Back of the compact ESC](doc/compact-bottom.png) |
 
-| Location | Fitted part | Assembly detail |
+[Six-sheet schematic](doc/esc-4s.pdf) | [Design calculations and bench checks](doc/4s-design.md) | [BB21 programming](efmflash/README.md)
+
+## Board revisions
+
+| Revision | Controller and firmware | Fabrication and assembly |
 | --- | --- | --- |
-| U1 | [AP7375-33FDCW-7](https://jlcpcb.com/partdetail/DiodesIncorporated-AP7375_33FDCW7/C44209887), C44209887 | 3.3 V for the four MCUs. Ground the exposed pad. The FDCWR variant has a different pinout. |
-| D1-D12 | [PMEG4010BEA,115](https://jlcpcb.com/partdetail/Nexperia-PMEG4010BEA115/C36975), C36975 | The white bracket marks pin 1, the cathode. The anode connects to battery voltage. |
+| v0.4, 2S to 4S | BB21, `S_H_50` | [Gerbers and drills](production/openBLS_ESC.zip), [BOM](production/bom.csv), [placements](production/positions.csv) |
+| [v0.3, 2S to 3S](https://github.com/leshow/libreESC/tree/96bdd4909a5e78560470ecce4b004b8f8b176bd0) | BB21, `S_H_50` | [v0.3 production files](https://github.com/leshow/libreESC/tree/96bdd4909a5e78560470ecce4b004b8f8b176bd0/production) |
+| [v0.2, 2S to 3S](https://github.com/leshow/libreESC/tree/v0.2) | BB10, [`S_L_50`](https://github.com/leshow/libreESC/tree/v0.2/efmflash) | [v0.2 production files](https://github.com/leshow/libreESC/tree/v0.2/production) |
 
-The FD6288Q drivers have separate battery feeds. The [U1 layout notes](doc/dfn-trial.md)
-cover the thermal vias and package. The [bootstrap notes](doc/diodes.md)
-cover the reflow footprint and diode clearances. The [Option B review](doc/option-b.md)
-records the earlier SOT25 design, capacitor choices and remaining startup checks.
+## Design
 
-### Regulator temperature and bench checks
+- Four EFM8BB21 controllers, four FD6288Q drivers and 24 DOY180N03T single MOSFETs (C49441966). Each phase uses a high-side and a low-side device on opposite faces, six phase vias, 10 ohm series gate resistors and 10k gate-to-source resistors. Each driver command has a 10k pull-down.
+- The battery feeds the bridges directly. The TI LMR54406 buck targets 7.36 V for the drivers, bootstrap diodes and AP7375 logic regulator. The rail follows a low pack with losses.
+- The outline measures 30.50 x 34.44 mm including the tabs. The four 2.00 mm mounting holes remain on a 25.5 mm square. Check the frame, the 3 mm tall underside inductor and the [mounting hardware clearance](doc/4s-design.md#layout-and-release-checks) before ordering.
+- Both faces identify all twelve motor pads and signal inputs 1 to 4. Motor pads use 1.80 x 1.30 mm lands on both faces with 1.00 mm castellations at 3 mm pitch within each bank. The signal pads have 2.54 mm pitch. Battery polarity is marked on both faces.
+- Routed tracks use F.Cu, B.Cu and In3.Cu. In1.Cu and In4.Cu are ground planes. In2.Cu distributes battery power to all four bridges. In3.Cu also carries a second battery pour. All six copper layers are 1 oz.
+- Plan for an external 470 uF 35 V low-ESR capacitor at TP1 and TP2 with short leads. This part is outside the assembly BOM.
 
-Temperatures here are estimated U1 junction temperatures in Celsius. At a
-45 mA load the regulator dissipates approximately (battery voltage - 3.3 V)
-times 0.045 A. The [AP7375 datasheet, pages 3 and 4](https://www.diodes.com/datasheet/download/AP7375.pdf#page=3)
-gives a recommended junction maximum of 125 C. The DFN thermal resistance of
-99.5 C/W was measured on a larger test board with 2 oz outer copper.
+![Buck regulator and input protection](doc/driver-supply.png)
 
-| Full battery | U1 loss | At 25 C local air | At 60 C local air |
-| --- | ---: | ---: | ---: |
-| 2S, 8.4 V | 0.230 W | 48 C | 83 C |
-| 3S, 12.6 V | 0.419 W | 67 C | 102 C |
+Open `openBLS_ESC.kicad_pro` in KiCad 10. Each circled transistor symbol includes its body diode. On each motor sheet the upper device connects to battery positive and the lower device to ground. The midpoint is the motor phase. D1 to D12 are separate bootstrap diodes.
 
-The 45 mA load and air temperatures are assumptions. At 12.6 V and 60 C
-local air, 50 mA would give about 106 C on the reference board. Nearby FETs
-and reduced airflow can raise the temperature further. Measure the 3.3 V
-load and U1 temperature as all four channels warm up. A package surface
-reading alone cannot establish junction temperature. Allow for the difference
-when checking the thermal margin.
+### Gate drive and 2S testing
 
-Check startup and gate timing at low current. Verify the floating driver
-supplies at low 2S voltage and high duty, then measure battery overshoot
-under braking on full 3S before increasing the load.
+Start with the bundled Bluejay v0.21.0 S_H_50 image at 24 kHz for bench evaluation. The nominal PWM timing offset is about 1.02 us at 49 MHz. Measure both gates relative to their sources to verify non-overlap. At 6.6 V under load the estimated bootstrap voltage is 5.67 V after 41.7 us without a recharge. At 6.0 V it falls to 5.10 V and reaches the 5 V operating minimum in about 0.17 ms. Battery sag and incomplete recharging can exhaust that margin. See the [timing and bootstrap calculations](doc/4s-design.md#2-depleted-2s-and-bootstrap-charge).
 
-## JLCPCB settings for a bench prototype
+### MOSFET footprint
+
+The [DOY180N03T footprint](kicad_misc/custom.pretty/DOY180N03T.kicad_mod) uses copper from the **JLCEDA/EasyEDA Official Library** via [JLCEDA](https://lceda.cn/) and [EasyEDA](https://easyeda.com/), contributed by LCSC for [C49441966](https://easyeda.com/api/products/C49441966/components?version=6.5.22). The package origin, graphics and split drain stencil are adapted for this board. The local STEP model is a visual aid. Check pin 1 and dimensions against the [Doingter drawing](https://www.lcsc.com/product-detail/C49441966.html). See [CAD attribution](kicad_misc/3d/DOY180N03T-source.txt).
+
+## JLCPCB prototype files
+
+Use all three [v0.4 production files](#board-revisions) from the same commit. The files in `gerbers-1s-2s-20x20/` belong to an older board.
 
 | Setting | Selection |
 | --- | --- |
-| Board | FR-4, 6 layers, 1.6 mm thick, 29.5 x 31.84 mm per board |
-| Copper | 1 oz outer and 1 oz inner |
-| Mask, silkscreen and finish | Green, white and ENIG recommended |
-| Minimum via hole / diameter | 0.30 / 0.50 mm |
-| Via Covering | Epoxy-Filled & Capped |
-| Castellated Holes | Yes, all 4 edges. Leave edge plating and gold fingers off. |
-| PCB Assembly | Standard, Both Sides, Panel by JLCPCB |
-| Review | Enable Confirm Production File and Confirm Parts Placement |
+| Board | FR-4, 6 layers, 1.6 mm, 30.50 x 34.44 mm |
+| Copper | 1 oz outer and 1 oz inner for evaluation |
+| Mask, silkscreen and finish | Green, white and ENIG |
+| Minimum via drill / diameter | 0.30 / 0.50 mm |
+| Via covering | Epoxy-filled and copper-capped, including via-in-pad |
+| Castellated holes | Yes on all four edges. No edge plating or gold fingers. |
+| Assembly | Standard, both sides, panel by JLCPCB |
+| Review | Confirm production files and parts placement |
 
-### PCB fabrication remarks
+### Mounting and placement
+
+Keep metal screw heads, washers and standoffs off both PCB faces. A centered 3 mm spacer leaves only 0.05 mm to a maximum-width MOSFET before tolerances. Check the actual fastener, insulating supports and frame against the [mounting clearances](doc/4s-design.md#layout-and-release-checks).
+
+The placement file includes the rotation offsets for Q1 through Q24 and U1 through U9. For C49441966, Fabrication Toolkit applies `FT Position Offset` of `-0.8452,0` mm in local footprint coordinates to account for the difference between the KiCad body center and the EasyEDA library anchor. Do not apply this shift again. Check pin 1, the four small leads and the drain on both faces in the JLCPCB preview.
+
+### PCB remarks
 
 ```text
-Epoxy-fill and copper-cap all plated holes 0.35 mm and smaller, including holes in solder pads.
+Epoxy-fill and copper-cap all plated holes 0.35 mm and smaller, including holes in solder pads. Keep panel tabs clear of all 18 castellations.
 ```
 
-### PCB assembly remarks
+### Assembly remarks
 
 ```text
-U2, U4, U6, U8 each use four 0.75 mm square center paste openings on 0.95 mm pitch. Please confirm any stencil changes before assembly.
+Keep four center paste windows on each BB21 and each Q1-Q24 drain. Verify pin 1 and diode polarity. Send both sides for placement review.
 ```
 
-### Before approving production
+### Before approving a prototype
 
-- Check that panel tabs clear all 18 castellations and the four mounting holes stay open.
-- Review both sides for pin 1 on U1-U9 and FET1-FET12, and cathode orientation on D1-D12.
-- Confirm availability of the exact U1 part and check that its two exposed-pad vias are filled and copper-capped.
-- Check the [BB21 pads and stencil](doc/option-b.md#bb21-footprint) on both sides. Confirm mask bridges between pins and four paste windows per center pad.
-- Verify that the BOM and placement exports each cover 168 fitted references and that the BOM contains 15 unique part IDs.
+- Check the quoted stack, all four mounting holes and all 18 open castellations. Confirm the small plated holes in component pads will also be filled and capped.
+- Expect 214 placements, 111 on top and 103 on the bottom. The 22 BOM rows use 19 order codes. Some parts use two different land patterns.
+- Verify the two placement previews against the [schematic](doc/esc-4s.pdf) and PCB, especially pin 1 on U1 through U11 and Q1 through Q24, and the cathodes on D1 through D12. Confirm 12 MOSFETs on each side. An odd Q number is high-side and the following even number is low-side. Check the exact U1 regulator.
+- Confirm four center windows plus four drain lead openings per MOSFET. Check the [BB21 stencil](doc/option-b.md#bb21-footprint). Review any proposed substitutions against the voltage, DC bias and current assumptions in the [design review](doc/4s-design.md).
+- Arrange a current-limited first power-up and differential probing before committing to motor testing. Use the BB21 images in the flash notes. The BB10 images are incompatible.
+
+## License
+
+Forked from [fishpepper's tinyPEPPER2](http://fishpepper.de/projects/tinyPEPPER2). Published under the [CERN Open Hardware Licence v1.2](LICENSE). Retain attribution and release modifications under the same licence. Build and use at your own risk. No warranty is provided.
