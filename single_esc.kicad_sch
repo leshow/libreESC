@@ -11013,6 +11013,17 @@
 				)
 			)
 		)
+		(property "FT Position Offset" "-0.8452,0"
+			(at 210.566 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "FT Rotation Offset" "-90"
 			(at 210.566 55.88 0)
 			(hide yes)
@@ -11153,6 +11164,17 @@
 			)
 		)
 		(property "LCSC Part" "C49441966"
+			(at 210.566 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "FT Position Offset" "-0.8452,0"
 			(at 210.566 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -11425,6 +11447,17 @@
 				)
 			)
 		)
+		(property "FT Position Offset" "-0.8452,0"
+			(at 210.312 87.376 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "FT Rotation Offset" "-90"
 			(at 210.312 87.376 0)
 			(hide yes)
@@ -11565,6 +11598,17 @@
 			)
 		)
 		(property "LCSC Part" "C49441966"
+			(at 210.312 102.616 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "FT Position Offset" "-0.8452,0"
 			(at 210.312 102.616 0)
 			(hide yes)
 			(show_name no)
@@ -11837,6 +11881,17 @@
 				)
 			)
 		)
+		(property "FT Position Offset" "-0.8452,0"
+			(at 211.328 121.158 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "FT Rotation Offset" "-90"
 			(at 211.328 121.158 0)
 			(hide yes)
@@ -11977,6 +12032,17 @@
 			)
 		)
 		(property "LCSC Part" "C49441966"
+			(at 211.328 136.398 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "FT Position Offset" "-0.8452,0"
 			(at 211.328 136.398 0)
 			(hide yes)
 			(show_name no)

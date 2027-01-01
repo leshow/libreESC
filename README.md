@@ -56,7 +56,7 @@ Use all three [v0.4 production files](#board-revisions) from the same commit. Th
 
 Keep metal screw heads, washers and standoffs off both PCB faces. A centered 3 mm spacer leaves only 0.05 mm to a maximum-width MOSFET before tolerances. Check the actual fastener, insulating supports and frame against the [mounting clearances](doc/4s-design.md#layout-and-release-checks).
 
-The placement file already includes the KiCad Fabrication Toolkit rotation offsets for Q1 through Q24 and U1 through U9. Check both sides in the JLCPCB preview before applying any further corrections. Compare pin 1 and the drain pads with the board, and have the assembler review any apparent MOSFET offset.
+The placement file includes the rotation offsets for Q1 through Q24 and U1 through U9. For C49441966, Fabrication Toolkit applies `FT Position Offset` of `-0.8452,0` mm in local footprint coordinates to account for the difference between the KiCad body center and the EasyEDA library anchor. Do not apply this shift again. Check pin 1, the four small leads and the drain on both faces in the JLCPCB preview.
 
 ### PCB remarks
 
