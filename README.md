@@ -8,7 +8,7 @@ A centered 5 mm flange has 0.31 mm to the nearest component courtyard. Phase C c
 
 Local phase A and B pours share parts of the inner layers near the edge. In2 retains the battery plane. The longest modeled motor path is 1.98 milliohms vs 1.44 on the original. The U3 LO1 trace to the resistor grows from 1.45 to 11.92 mm. Check the gate waveform relative to its source and validate the curved castellations with the fabricator.
 
-**No manufacturing release.** The files in `production/` are for the [original 2 mm board](https://github.com/leshow/libreESC/tree/1bae7c1a2920625712dc26d40210f44fb71ac743). Do not use them to order this trial. Resistance estimates use a 0.08 mm cold copper mesh with 35 um copper, assumed 20 um hole plating and connections to the front lands. The current rating, switching performance and temperatures have not been verified on hardware.
+**No manufacturing release.** The files in `production/` are for the [original 2 mm board](https://github.com/leshow/libreESC/tree/2b2a38eef9749a0656a80b46d3578fee91ed7fa1). Do not use them to order this trial. Resistance estimates use a 0.08 mm cold copper mesh with 35 um copper, assumed 20 um hole plating and connections to the front lands. The current rating, switching performance and temperatures have not been verified on hardware.
 
 | Trial front | Trial back |
 | --- | --- |

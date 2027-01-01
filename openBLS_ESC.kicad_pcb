@@ -10127,6 +10127,19 @@
 				)
 			)
 		)
+		(property "FT Position Offset" "-0.8452,0"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "825d3d64-67d7-5dd6-a912-76a7c12f53b1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property "FT Rotation Offset" "-90"
 			(at 0 0 90)
 			(unlocked yes)
@@ -11060,6 +11073,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "af614be5-c7a2-449c-8373-c2f2963136c8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "FT Position Offset" "-0.8452,0"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8fa8a3a9-7e29-5f16-9137-b6e1bea9628d")
 			(effects
 				(font
 					(size 1 1)
@@ -12822,6 +12848,19 @@
 				)
 			)
 		)
+		(property "FT Position Offset" "-0.8452,0"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6c10d7d0-174d-5a7a-802c-edd0ad48117e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property "FT Rotation Offset" "-90"
 			(at 0 0 90)
 			(unlocked yes)
@@ -14133,6 +14172,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "c9b3e654-06ea-48f6-bfbf-f76632456385")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "FT Position Offset" "-0.8452,0"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "02925b0c-3d06-5626-88c0-9817d43255ff")
 			(effects
 				(font
 					(size 1 1)
@@ -16166,6 +16218,19 @@
 				)
 			)
 		)
+		(property "FT Position Offset" "-0.8452,0"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "65589f47-f6c1-5592-9821-86118e7d365a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property "FT Rotation Offset" "-90"
 			(at 0 0 90)
 			(unlocked yes)
@@ -16910,6 +16975,19 @@
 				)
 			)
 		)
+		(property "FT Position Offset" "-0.8452,0"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "de17c487-85c3-5848-87d9-3f495d2b6218")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property "FT Rotation Offset" "-90"
 			(at 0 0 90)
 			(unlocked yes)
@@ -17295,6 +17373,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "dda458d5-386b-4b1c-9a39-b0797cb964e2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "FT Position Offset" "-0.8452,0"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "930574d2-17bb-5eea-ae7b-21e5c1f28bdf")
 			(effects
 				(font
 					(size 1 1)
@@ -20907,6 +20998,19 @@
 				)
 			)
 		)
+		(property "FT Position Offset" "-0.8452,0"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6e43ac57-1494-5c74-b9e7-0763ffb828da")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property "FT Rotation Offset" "-90"
 			(at 0 0 90)
 			(unlocked yes)
@@ -22355,6 +22459,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "cfb92269-8589-42dd-8769-18e3b9692647")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "FT Position Offset" "-0.8452,0"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d5f71c59-6e9b-5d82-b0e6-dae4c2842e20")
 			(effects
 				(font
 					(size 1 1)
@@ -24131,6 +24248,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "1493d2c0-e21c-495e-8727-c8e9e2042769")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "FT Position Offset" "-0.8452,0"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f2e70551-c942-5805-9682-877c5532fa0d")
 			(effects
 				(font
 					(size 1 1)
@@ -27335,6 +27465,19 @@
 				)
 			)
 		)
+		(property "FT Position Offset" "-0.8452,0"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9d24deb6-41ed-5875-a025-444d06f42c0d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property "FT Rotation Offset" "-90"
 			(at 0 0 90)
 			(unlocked yes)
@@ -27720,6 +27863,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "7a6ce39d-eebb-4909-afcf-dd8617a911ec")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "FT Position Offset" "-0.8452,0"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "26bec884-a708-501c-bdc7-80f4c8e2052f")
 			(effects
 				(font
 					(size 1 1)
@@ -37967,6 +38123,20 @@
 				(justify mirror)
 			)
 		)
+		(property "FT Position Offset" "-0.8452,0"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "8302d4ca-7544-52d7-ae95-c11934296f6f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property "FT Rotation Offset" "-90"
 			(at 0 0 270)
 			(unlocked yes)
@@ -38358,6 +38528,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "9d45f9bb-a4c4-4f08-9186-f978c5c2e60a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "FT Position Offset" "-0.8452,0"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "09f36c16-b315-5ce6-b555-35824653c05d")
 			(effects
 				(font
 					(size 1 1)
@@ -41137,6 +41321,20 @@
 				(justify mirror)
 			)
 		)
+		(property "FT Position Offset" "-0.8452,0"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "9335ffa7-6c38-5439-bf83-5cc0e9e8ea97")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property "FT Rotation Offset" "-90"
 			(at 0 0 270)
 			(unlocked yes)
@@ -42041,6 +42239,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "6f1ac010-7ab7-4ce5-a20a-ecd32ced6729")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "FT Position Offset" "-0.8452,0"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "bb012140-5b84-5207-85f1-13d617a3d0e4")
 			(effects
 				(font
 					(size 1 1)
@@ -43204,6 +43416,20 @@
 				(justify mirror)
 			)
 		)
+		(property "FT Position Offset" "-0.8452,0"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "485e5ff9-744c-5f9d-9843-ec46379fa5b2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property "FT Rotation Offset" "-90"
 			(at 0 0 270)
 			(unlocked yes)
@@ -43774,6 +44000,20 @@
 				(justify mirror)
 			)
 		)
+		(property "FT Position Offset" "-0.8452,0"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "8adce9a1-ab2e-538f-a2e8-0b4ead002cfb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property "FT Rotation Offset" "-90"
 			(at 0 0 270)
 			(unlocked yes)
@@ -44165,6 +44405,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "6ccfa730-e109-4d2b-8167-2d2acb65eb0b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "FT Position Offset" "-0.8452,0"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "9f5f4846-3d77-50ca-aad2-3c3d20fbe034")
 			(effects
 				(font
 					(size 1 1)
@@ -46009,6 +46263,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "4bbfd416-f506-46b2-854a-7ae8ec3f8f85")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "FT Position Offset" "-0.8452,0"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "3fa17aec-ea0b-5025-bfcd-f49aecf5d899")
 			(effects
 				(font
 					(size 1 1)
@@ -48054,6 +48322,20 @@
 				(justify mirror)
 			)
 		)
+		(property "FT Position Offset" "-0.8452,0"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "2796de46-28e7-5121-ba75-366134e19e7e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property "FT Rotation Offset" "-90"
 			(at 0 0 270)
 			(unlocked yes)
@@ -48616,6 +48898,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "61cb1045-f9e6-4445-ba72-05ee014171b4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "FT Position Offset" "-0.8452,0"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "c4e098f9-a08d-518b-bda8-b5a09025552b")
 			(effects
 				(font
 					(size 1 1)
@@ -49377,6 +49673,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "2209f6e4-d400-4fa0-a3f6-b8ae4d3efc22")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "FT Position Offset" "-0.8452,0"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "72c3b7ba-aa01-5a24-9eee-0b5669eac10f")
 			(effects
 				(font
 					(size 1 1)
@@ -50949,6 +51259,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "70dab95b-0177-4c78-a001-6b6b1aea5881")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "FT Position Offset" "-0.8452,0"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "3ae683be-5de4-5a8c-9f38-7a3117fbdd4b")
 			(effects
 				(font
 					(size 1 1)
