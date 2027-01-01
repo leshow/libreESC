@@ -1,12 +1,20 @@
 # libreESC v0.4 compact 2S to 4S prototype
 
-**Bench prototype for standard 2S to 4S LiPo packs.** Use 6.6 to 16.8 V at the board for initial evaluation. Low pack voltage, sustained high duty, braking spikes and thermal limits need instrumented testing. The 20A_4s branch has no verified continuous or burst current rating.
+**Bench prototype for standard 2S to 4S LiPo packs.** Use 6.6 to 16.8 V at the board for initial evaluation. Low pack voltage, sustained high duty, braking spikes and thermal limits need instrumented testing. This revision has no verified continuous or burst current rating.
 
 | Front | Back |
 | --- | --- |
 | ![Front of the compact ESC](doc/compact-top.png) | ![Back of the compact ESC](doc/compact-bottom.png) |
 
 [Six-sheet schematic](doc/esc-4s.pdf) | [Design calculations and bench checks](doc/4s-design.md) | [BB21 programming](efmflash/README.md)
+
+## Board revisions
+
+| Revision | Controller and firmware | Fabrication and assembly |
+| --- | --- | --- |
+| v0.4, 2S to 4S | BB21, `S_H_50` | [Gerbers and drills](production/openBLS_ESC.zip), [BOM](production/bom.csv), [placements](production/positions.csv) |
+| [v0.3, 2S to 3S](https://github.com/leshow/libreESC/tree/96bdd4909a5e78560470ecce4b004b8f8b176bd0) | BB21, `S_H_50` | [v0.3 production files](https://github.com/leshow/libreESC/tree/96bdd4909a5e78560470ecce4b004b8f8b176bd0/production) |
+| [v0.2, 2S to 3S](https://github.com/leshow/libreESC/tree/v0.2) | BB10, [`S_L_50`](https://github.com/leshow/libreESC/tree/v0.2/efmflash) | [v0.2 production files](https://github.com/leshow/libreESC/tree/v0.2/production) |
 
 ## Design
 
@@ -31,7 +39,7 @@ The [DOY180N03T footprint](kicad_misc/custom.pretty/DOY180N03T.kicad_mod) uses c
 
 ## JLCPCB prototype files
 
-Use the [Gerber and drill archive](production/openBLS_ESC.zip), [BOM](production/bom.csv) and [positions](production/positions.csv) from the same commit. The files in `gerbers-1s-2s-20x20/` belong to an older board.
+Use all three [v0.4 production files](#board-revisions) from the same commit. The files in `gerbers-1s-2s-20x20/` belong to an older board.
 
 | Setting | Selection |
 | --- | --- |
@@ -43,6 +51,12 @@ Use the [Gerber and drill archive](production/openBLS_ESC.zip), [BOM](production
 | Castellated holes | Yes on all four edges. No edge plating or gold fingers. |
 | Assembly | Standard, both sides, panel by JLCPCB |
 | Review | Confirm production files and parts placement |
+
+### Mounting and placement
+
+Keep metal screw heads, washers and standoffs off both PCB faces. A centered 3 mm spacer leaves only 0.05 mm to a maximum-width MOSFET before tolerances. Check the actual fastener, insulating supports and frame against the [mounting clearances](doc/4s-design.md#layout-and-release-checks).
+
+The placement file already includes the KiCad Fabrication Toolkit rotation offsets for Q1 through Q24 and U1 through U9. Check both sides in the JLCPCB preview before applying any further corrections. Compare pin 1 and the drain pads with the board, and have the assembler review any apparent MOSFET offset.
 
 ### PCB remarks
 
