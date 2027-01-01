@@ -6,9 +6,18 @@ The board measures 34.91 x 35.50 mm. Each motor has three 1.00 mm castellations 
 
 A centered 5 mm flange has 0.31 mm to the nearest component courtyard. Phase C copper runs under the solder mask at radius 1.75 mm. Keep metal hardware off both faces.
 
-Local phase A and B pours share parts of the inner layers near the edge. In2 retains the battery plane. The longest modeled motor path is 1.98 milliohms vs 1.44 on the original. The U3 LO1 trace to the resistor grows from 1.45 to 11.92 mm. Check the gate waveform relative to its source and validate the curved castellations with the fabricator.
+Each corner adds a via beside each of the A and B pads and a battery via near the phase C high-side FET. A short phase C pour on In2 runs around the mount. Check switching noise where it overlaps phase A on In3. The U3 LO1 trace to the resistor grows from 1.45 to 11.92 mm on the corner layout. Check the gate waveform relative to its source and confirm the curved castellations with the fabricator.
 
-**No manufacturing release.** The files in `production/` are for the [original 2 mm board](https://github.com/leshow/libreESC/tree/2b2a38eef9749a0656a80b46d3578fee91ed7fa1). Do not use them to order this trial. Resistance estimates use a 0.08 mm cold copper mesh with 35 um copper, assumed 20 um hole plating and connections to the front lands. The current rating, switching performance and temperatures have not been verified on hardware.
+| Cold copper model | Original 4S | Previous corner | Revised corner |
+| --- | ---: | ---: | ---: |
+| Worst FET-to-pad path | 1.44 mOhm | 1.98 mOhm | 1.88 mOhm |
+| Supply and return | 6.86 W | 7.39 W | 7.28 W |
+| Motor paths | 3.18 W | 5.24 W | 4.60 W |
+| Total at 4 x 20 A | 10.03 W | 12.63 W | 11.88 W |
+
+The model averages phase combinations with two phases conducting per motor. It uses a 0.08 mm mesh, 35 um copper, assumed 20 um hole plating and front pad connections. A second run at 0.06 mm gave the same 0.76 W improvement over the previous corner layout. These estimates exclude switching and component losses. Check waveforms and temperatures on hardware before assigning a current rating.
+
+**No manufacturing release.** The files in `production/` are for the [original 2 mm board](https://github.com/leshow/libreESC/tree/2b2a38eef9749a0656a80b46d3578fee91ed7fa1). Do not use them to order this trial.
 
 | Trial front | Trial back |
 | --- | --- |
